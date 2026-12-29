@@ -11,7 +11,7 @@ RUN npm run build
 # Build mongo-c-driver and the official MongoDB C++ driver
 FROM debian:bookworm-slim AS cpp-builder
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential cmake pkg-config git ca-certificates curl \
+    build-essential cmake pkg-config git ca-certificates curl python3 \
     libssl-dev libsasl2-dev libcurl4-openssl-dev zlib1g-dev ninja-build \
     && rm -rf /var/lib/apt/lists/*
 
@@ -36,6 +36,8 @@ RUN curl -fsSL "https://github.com/mongodb/mongo-cxx-driver/archive/refs/tags/r$
     && cmake -S /tmp/mongo-cxx-driver -B /tmp/mongo-cxx-driver/build \
       -DCMAKE_BUILD_TYPE=Release \
       -DCMAKE_INSTALL_PREFIX=/usr/local \
+      -DBUILD_VERSION=${MONGO_CXX_DRIVER_VERSION} \
+      -DCMAKE_CXX_STANDARD=17 \
       -DENABLE_TESTS=OFF \
     && cmake --build /tmp/mongo-cxx-driver/build --parallel \
     && cmake --install /tmp/mongo-cxx-driver/build

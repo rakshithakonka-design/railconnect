@@ -45,10 +45,10 @@ function requireEnv(name: string): string {
 }
 
 function validateStartupConfig() {
-  const frontendPort = Number(requireEnv('FRONTEND_PORT'));
-  const cppPort = Number(requireEnv('CPP_PORT'));
+  const frontendPort = Number(process.env.PORT || process.env.FRONTEND_PORT || '3000');
+  const cppPort = Number(process.env.CPP_PORT || '5000');
   if (!Number.isInteger(frontendPort) || frontendPort < 1 || frontendPort > 65535) {
-    throw new Error(`FATAL: FRONTEND_PORT must be an integer between 1 and 65535 (got '${process.env.FRONTEND_PORT}').`);
+    throw new Error(`FATAL: PORT/FRONTEND_PORT must be an integer between 1 and 65535 (got '${process.env.PORT || process.env.FRONTEND_PORT}').`);
   }
   if (!Number.isInteger(cppPort) || cppPort < 1 || cppPort > 65535) {
     throw new Error(`FATAL: CPP_PORT must be an integer between 1 and 65535 (got '${process.env.CPP_PORT}').`);
@@ -169,6 +169,13 @@ function ensureCppBinaryCompiled(): string {
     ? fs.readFileSync(CPP_HASH_FILE, 'utf8').trim()
     : '';
   const existing = resolveExistingBinary();
+
+  if (process.env.RAILCONNECT_PRECOMPILED === '1' && existing) {
+    if (!IS_WIN) {
+      fs.chmodSync(existing, 0o755);
+    }
+    return existing;
+  }
 
   if (!existing || recordedHash !== expectedHash) {
     const built = compileCppBackend();

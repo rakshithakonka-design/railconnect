@@ -15,7 +15,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libssl-dev libsasl2-dev libcurl4-openssl-dev zlib1g-dev ninja-build \
     && rm -rf /var/lib/apt/lists/*
 
-ARG MONGO_C_DRIVER_VERSION=1.30.4
+ARG MONGO_C_DRIVER_VERSION=2.0.2
 ARG MONGO_CXX_DRIVER_VERSION=4.1.1
 RUN curl -fsSL "https://github.com/mongodb/mongo-c-driver/releases/download/${MONGO_C_DRIVER_VERSION}/mongo-c-driver-${MONGO_C_DRIVER_VERSION}.tar.gz" \
     -o /tmp/mongo-c-driver.tar.gz \

@@ -245,7 +245,7 @@ function startCppBackend() {
   return child;
 }
 
-async function waitForCppBackend(retries = 40): Promise<void> {
+async function waitForCppBackend(retries = 800): Promise<void> {
   for (let i = 0; i < retries; i++) {
     if (childExitError) {
       throw new Error(`FATAL: ${childExitError}`);

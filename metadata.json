@@ -1,0 +1,6 @@
+{
+  "name": "RailConnect",
+  "description": "Railway Reservation and Waiting List Management System powered by Linked List, Queue, and Priority Queue data structures.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

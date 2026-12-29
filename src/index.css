@@ -1,0 +1,354 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* RailConnect Visual Design System */
+    --rc-navy: #142B4A;
+    --rc-navy-hover: #0F223B;
+    --rc-blue: #24476B;
+    --rc-orange: #F28C38;
+    --rc-orange-hover: #DF7B27;
+    --rc-bg: #F4F6F9;
+    --rc-card: #FFFFFF;
+    --rc-text: #1A2433;
+    --rc-muted: #5B6B7F;
+    --rc-border: #E2E8F0;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--rc-bg);
+    color: var(--rc-text);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--rc-blue);
+    outline-offset: 2px;
+  }
+
+  /* Subtle polished scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #EDF1F6;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #C4CFDD;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #9FB0C4;
+  }
+}
+
+/* Soft skeleton shimmer (compositor-only opacity pulse) */
+@keyframes rcSkeletonPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.48; }
+}
+
+.rc-skeleton {
+  background-color: #E6EBF1;
+  border-radius: 0.5rem;
+  animation: rcSkeletonPulse 1.5s ease-in-out infinite;
+}
+
+/* Subtle toast slide-in */
+@keyframes rcToastIn {
+  0% { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.97); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.animate-toast-in {
+  animation: rcToastIn 0.24s var(--ease-expo) both;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth page & hero choreography (compositor-only) */
+@keyframes rcFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes rcFadeIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rcScaleSettle {
+  0% {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes rcKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.065) translate3d(-1%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes rcFloatGentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes rcAuroraDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(-4%, 3%, 0) scale(1.08);
+    opacity: 0.95;
+  }
+}
+
+@keyframes rcMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes rcTrackPulse {
+  0% {
+    transform: translate3d(-20%, 0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(120%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes rcTrainDash {
+  0% {
+    stroke-dashoffset: 480;
+    opacity: 0.2;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.2;
+  }
+}
+
+@keyframes rcSheen {
+  0% {
+    transform: translate3d(-120%, 0, 0) skewX(-20deg);
+  }
+  100% {
+    transform: translate3d(240%, 0, 0) skewX(-20deg);
+  }
+}
+
+.animate-hero-up {
+  opacity: 0;
+  animation: rcFadeUp 0.78s var(--ease-expo) forwards;
+}
+
+.animate-page-enter {
+  animation: rcFadeIn 0.42s var(--ease-expo) backwards;
+}
+
+.animate-scale-settle {
+  opacity: 0;
+  animation: rcScaleSettle 1s var(--ease-expo) forwards;
+}
+
+.animate-ken-burns {
+  animation: rcKenBurns 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-gentle {
+  animation: rcFloatGentle 5.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-aurora {
+  animation: rcAuroraDrift 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: rcMarquee 32s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-track-pulse {
+  animation: rcTrackPulse 3.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-train-dash {
+  stroke-dasharray: 90 390;
+  animation: rcTrainDash 3.6s linear infinite;
+}
+
+/* Tactile card elevation */
+.rc-card-interactive {
+  transition:
+    transform 280ms var(--ease-expo),
+    box-shadow 280ms var(--ease-expo),
+    border-color 280ms var(--ease-expo);
+  will-change: transform;
+}
+
+.rc-card-interactive:hover {
+  transform: translate3d(0, -4px, 0);
+  box-shadow: 0 18px 36px -18px rgba(15, 23, 42, 0.16), 0 6px 14px -8px rgba(30, 64, 175, 0.09);
+}
+
+/* Subtle glossy sheen sweep on primary buttons */
+.rc-btn-sheen {
+  position: relative;
+  overflow: hidden;
+  transition: transform 180ms var(--ease-expo), background-color 180ms var(--ease-expo), box-shadow 180ms var(--ease-expo);
+}
+
+.rc-btn-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: translate3d(-130%, 0, 0) skewX(-20deg);
+  pointer-events: none;
+}
+
+.rc-btn-sheen:hover::after {
+  animation: rcSheen 0.72s var(--ease-expo);
+}
+
+.rc-btn-sheen:hover {
+  transform: translate3d(0, -1px, 0);
+}
+
+.rc-btn-sheen:active {
+  transform: translate3d(0, 0, 0) scale(0.985);
+}
+
+/* Subtle nav underline glide */
+.rc-nav-link {
+  position: relative;
+}
+
+.rc-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms var(--ease-expo);
+}
+
+.rc-nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-hero-up,
+  .animate-page-enter,
+  .animate-scale-settle,
+  .animate-ken-burns,
+  .animate-float-gentle,
+  .animate-aurora,
+  .animate-marquee,
+  .animate-track-pulse,
+  .animate-train-dash {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .rc-card-interactive,
+  .rc-btn-sheen,
+  .rc-nav-link::after {
+    transition: none !important;
+  }
+
+  .rc-card-interactive:hover,
+  .rc-btn-sheen:hover {
+    transform: none !important;
+  }
+
+  .rc-btn-sheen:hover::after {
+    animation: none !important;
+  }
+}

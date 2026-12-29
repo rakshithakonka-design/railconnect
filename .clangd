@@ -1,0 +1,16 @@
+CompileFlags:
+  CompilationDatabase: backend/build
+  Add:
+    - -std=c++17
+    - -Wall
+    - -Wextra
+    - -DNOMINMAX
+    - -D_WIN32_WINNT=0x0A00
+    - -DRAILCONNECT_USE_MONGODB=1
+    - -Ibackend
+    - -isystem
+    - C:/msys64/mingw64/include/mongocxx/v_noabi
+    - -isystem
+    - C:/msys64/mingw64/include/bsoncxx/v_noabi
+    - -idirafter
+    - C:/msys64/mingw64/include
